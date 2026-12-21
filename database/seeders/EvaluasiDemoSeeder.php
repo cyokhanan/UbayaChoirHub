@@ -160,8 +160,10 @@ class EvaluasiDemoSeeder extends Seeder
                     );
                 }
 
-                $wmaService->hitungUntukSesi($jadwal, $target['tipe'], $target['jenis_suara_id']);
             }
+
+            // Hitung WMA & rekomendasi seluruh sesi untuk target ini sekaligus
+            $wmaService->hitungUlangTarget($periode, $target['tipe'], $target['jenis_suara_id']);
         }
 
         $this->command?->info("Selesai! Berhasil generate {$totalSesi} sesi latihan (6 bulan, 3x/minggu) beserta WMA & rekomendasi untuk Tim + SATB.");

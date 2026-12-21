@@ -14,6 +14,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // 0. Data master (jenis suara, kriteria, aturan bawaan)
+        $this->call(MasterDataSeeder::class);
+
         // 1. Akun Pelatih
         User::firstOrCreate(
             ['email' => 'pelatih@ubayachoir.test'],

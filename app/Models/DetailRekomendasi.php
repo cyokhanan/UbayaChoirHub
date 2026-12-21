@@ -14,6 +14,9 @@ class DetailRekomendasi extends Model
     protected $fillable = [
         'hasil_wma_rekomendasi_id',
         'aturan_forward_chaining_id',
+        'kode_rule',
+        'kondisi_if',
+        'kesimpulan_then',
     ];
 
     public function hasilWmaRekomendasi(): BelongsTo
