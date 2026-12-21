@@ -12,10 +12,8 @@ const showingNavigationDropdown = ref(false);
 
 <template>
     <div>
-        <div class="min-h-screen bg-gray-100">
-            <nav
-                class="border-b border-gray-100 bg-white"
-            >
+        <div class="min-h-screen bg-zinc-950 text-zinc-100">
+            <nav class="border-b border-zinc-800 bg-zinc-900">
                 <!-- Primary Navigation Menu -->
                 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div class="flex h-16 justify-between">
@@ -24,7 +22,7 @@ const showingNavigationDropdown = ref(false);
                             <div class="flex shrink-0 items-center">
                                 <Link :href="route('dashboard')">
                                     <ApplicationLogo
-                                        class="block h-9 w-auto fill-current text-gray-800"
+                                        class="block h-9 w-auto fill-current text-violet-400"
                                     />
                                 </Link>
                             </div>
@@ -36,8 +34,36 @@ const showingNavigationDropdown = ref(false);
                                 <NavLink
                                     :href="route('dashboard')"
                                     :active="route().current('dashboard')"
+                                    class="!text-zinc-300 hover:!text-zinc-100"
                                 >
                                     Dashboard
+                                </NavLink>
+
+                                <NavLink
+                                    v-if="$page.props.auth.user?.role === 'pelatih'"
+                                    :href="route('jadwal.index')"
+                                    :active="route().current('jadwal.*')"
+                                    class="!text-zinc-300 hover:!text-zinc-100"
+                                >
+                                    Jadwal
+                                </NavLink>
+
+                                <NavLink
+                                    v-if="$page.props.auth.user?.role === 'pelatih'"
+                                    :href="route('evaluasi.index')"
+                                    :active="route().current('evaluasi.*')"
+                                    class="!text-zinc-300 hover:!text-zinc-100"
+                                >
+                                    Evaluasi
+                                </NavLink>
+
+                                <NavLink
+                                    v-if="$page.props.auth.user?.role === 'pelatih'"
+                                    :href="route('aturan.index')"
+                                    :active="route().current('aturan.*')"
+                                    class="!text-zinc-300 hover:!text-zinc-100"
+                                >
+                                    Aturan FC
                                 </NavLink>
                             </div>
                         </div>
@@ -50,12 +76,12 @@ const showingNavigationDropdown = ref(false);
                                         <span class="inline-flex rounded-md">
                                             <button
                                                 type="button"
-                                                class="inline-flex items-center rounded-md border border-transparent bg-white px-3 py-2 text-sm font-medium leading-4 text-gray-500 transition duration-150 ease-in-out hover:text-gray-700 focus:outline-none"
+                                                class="inline-flex items-center rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm font-medium leading-4 text-zinc-200 transition duration-150 ease-in-out hover:border-zinc-600 hover:text-white focus:outline-none"
                                             >
                                                 {{ $page.props.auth.user.name }}
 
                                                 <svg
-                                                    class="-me-0.5 ms-2 h-4 w-4"
+                                                    class="-me-0.5 ms-2 h-4 w-4 text-zinc-400"
                                                     xmlns="http://www.w3.org/2000/svg"
                                                     viewBox="0 0 20 20"
                                                     fill="currentColor"
@@ -95,7 +121,7 @@ const showingNavigationDropdown = ref(false);
                                     showingNavigationDropdown =
                                         !showingNavigationDropdown
                                 "
-                                class="inline-flex items-center justify-center rounded-md p-2 text-gray-400 transition duration-150 ease-in-out hover:bg-gray-100 hover:text-gray-500 focus:bg-gray-100 focus:text-gray-500 focus:outline-none"
+                                class="inline-flex items-center justify-center rounded-md p-2 text-zinc-400 transition duration-150 ease-in-out hover:bg-zinc-800 hover:text-zinc-200 focus:bg-zinc-800 focus:text-zinc-200 focus:outline-none"
                             >
                                 <svg
                                     class="h-6 w-6"
@@ -137,7 +163,7 @@ const showingNavigationDropdown = ref(false);
                         block: showingNavigationDropdown,
                         hidden: !showingNavigationDropdown,
                     }"
-                    class="sm:hidden"
+                    class="border-t border-zinc-800 bg-zinc-900 sm:hidden"
                 >
                     <div class="space-y-1 pb-3 pt-2">
                         <ResponsiveNavLink
@@ -146,19 +172,36 @@ const showingNavigationDropdown = ref(false);
                         >
                             Dashboard
                         </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            v-if="$page.props.auth.user?.role === 'pelatih'"
+                            :href="route('jadwal.index')"
+                            :active="route().current('jadwal.*')"
+                        >
+                            Jadwal
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            v-if="$page.props.auth.user?.role === 'pelatih'"
+                            :href="route('evaluasi.index')"
+                            :active="route().current('evaluasi.*')"
+                        >
+                            Evaluasi
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            v-if="$page.props.auth.user?.role === 'pelatih'"
+                            :href="route('aturan.index')"
+                            :active="route().current('aturan.*')"
+                        >
+                            Aturan FC
+                        </ResponsiveNavLink>
                     </div>
 
                     <!-- Responsive Settings Options -->
-                    <div
-                        class="border-t border-gray-200 pb-1 pt-4"
-                    >
+                    <div class="border-t border-zinc-800 pb-1 pt-4">
                         <div class="px-4">
-                            <div
-                                class="text-base font-medium text-gray-800"
-                            >
+                            <div class="text-base font-medium text-zinc-100">
                                 {{ $page.props.auth.user.name }}
                             </div>
-                            <div class="text-sm font-medium text-gray-500">
+                            <div class="text-sm font-medium text-zinc-400">
                                 {{ $page.props.auth.user.email }}
                             </div>
                         </div>
@@ -181,7 +224,7 @@ const showingNavigationDropdown = ref(false);
 
             <!-- Page Heading -->
             <header
-                class="bg-white shadow"
+                class="border-b border-zinc-800 bg-zinc-900/70"
                 v-if="$slots.header"
             >
                 <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
