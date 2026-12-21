@@ -119,9 +119,9 @@ class DatabaseSeeder extends Seeder
 
         // 4. Contoh 3 Sesi Latihan Awal
         $sesi = [
-            ['pertemuan_ke' => 1, 'tanggal' => '2024-06-22', 'materi_lagu' => 'O Magnum Mysterium', 'jenis_latihan' => 'rutin'],
-            ['pertemuan_ke' => 2, 'tanggal' => '2024-06-29', 'materi_lagu' => 'O Magnum Mysterium', 'jenis_latihan' => 'sectional'],
-            ['pertemuan_ke' => 3, 'tanggal' => '2024-07-06', 'materi_lagu' => 'O Magnum Mysterium', 'jenis_latihan' => 'intensif'],
+            ['pertemuan_ke' => 1, 'tanggal' => '2024-06-22', 'materi_lagu' => 'O Magnum Mysterium - Javier Busto; Piso Surit - Bagus Syafrieza Paradhika', 'jenis_latihan' => 'rutin'],
+            ['pertemuan_ke' => 2, 'tanggal' => '2024-06-29', 'materi_lagu' => 'Sanctus - Stefanus Vincent; O Magnum Mysterium - Javier Busto', 'jenis_latihan' => 'sectional'],
+            ['pertemuan_ke' => 3, 'tanggal' => '2024-07-06', 'materi_lagu' => 'Angele Dei - Susan Labarr; Ahtoi Porosh - Budi Susanto Yohanes', 'jenis_latihan' => 'intensif'],
         ];
 
         foreach ($sesi as $item) {

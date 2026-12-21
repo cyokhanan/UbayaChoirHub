@@ -4,7 +4,7 @@ import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import TrendChart from '@/Components/TrendChart.vue';
 import { Head, router } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import { angka, tanggal } from '@/utils/format';
+import { angka, daftarLagu, tanggal } from '@/utils/format';
 
 const props = defineProps({
     periodeList: Array,
@@ -91,7 +91,7 @@ const unduhExcel = async () => {
             ]),
         ];
         props.tabel.forEach((r) => {
-            const row = { p: `P${r.pertemuan_ke}`, t: r.tanggal, m: r.materi_lagu };
+            const row = { p: `P${r.pertemuan_ke}`, t: r.tanggal, m: daftarLagu(r.materi_lagu).join('\n') };
             kode.forEach((k) => {
                 row[`${k}w`] = r.nilai[k]?.wma ?? null;
                 row[`${k}t`] = r.nilai[k]?.tren ?? null;
@@ -99,6 +99,8 @@ const unduhExcel = async () => {
             });
             s2.addRow(row);
         });
+        s2.getColumn('m').alignment = { wrapText: true, vertical: 'top' };
+        s2.getColumn('m').width = 48;
         kepala(s2);
 
         const s3 = wb.addWorksheet('Peringatan Dini');

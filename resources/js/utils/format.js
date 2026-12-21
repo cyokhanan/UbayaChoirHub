@@ -32,3 +32,11 @@ export const JENIS_LATIHAN = {
     sectional: 'Sectional',
     intensif: 'Intensif',
 };
+
+/** "Lagu A - Arr; Lagu B - Arr" → ['Lagu A - Arr', 'Lagu B - Arr'] */
+export function daftarLagu(materi) {
+    return String(materi ?? '')
+        .split(';')
+        .map((s) => s.trim())
+        .filter(Boolean);
+}

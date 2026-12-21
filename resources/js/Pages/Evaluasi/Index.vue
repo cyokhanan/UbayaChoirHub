@@ -5,7 +5,7 @@ import Modal from '@/Components/Modal.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import axios from 'axios';
 import { computed, ref, watch } from 'vue';
-import { angka, ikonTren, kelasTren, tanggal } from '@/utils/format';
+import { angka, daftarLagu, ikonTren, kelasTren, tanggal } from '@/utils/format';
 
 const props = defineProps({
     periodeList: Array,
@@ -160,7 +160,7 @@ const hapus = () => {
                             <label class="label">Sesi latihan</label>
                             <select v-model="form.jadwal_latihan_id" class="field">
                                 <option v-for="j in [...jadwalList].reverse()" :key="j.id" :value="j.id">
-                                    P{{ j.pertemuan_ke }} · {{ tanggal(j.tanggal) }} · {{ j.materi_lagu }}
+                                    P{{ j.pertemuan_ke }} · {{ tanggal(j.tanggal) }} · {{ daftarLagu(j.materi_lagu).map((l) => l.split(' - ')[0]).join(', ') }}
                                 </option>
                             </select>
                             <p v-if="form.errors.jadwal_latihan_id" class="error">{{ form.errors.jadwal_latihan_id }}</p>
@@ -302,7 +302,10 @@ const hapus = () => {
                     <div class="flex items-start justify-between gap-4">
                         <div>
                             <h3 class="text-lg font-semibold text-zinc-100">Detail Evaluasi P{{ detail.pertemuan_ke }} — {{ detail.target }}</h3>
-                            <p class="text-sm text-zinc-400">{{ tanggal(detail.tanggal, true) }} · ♪ {{ detail.materi_lagu }} · dinilai oleh {{ detail.pelatih }}</p>
+                            <p class="text-sm text-zinc-400">{{ tanggal(detail.tanggal, true) }} · dinilai oleh {{ detail.pelatih }}</p>
+                            <ul class="mt-1 space-y-0.5">
+                                <li v-for="lagu in daftarLagu(detail.materi_lagu)" :key="lagu" class="text-sm text-violet-300">♪ {{ lagu }}</li>
+                            </ul>
                         </div>
                         <button class="text-zinc-500 hover:text-zinc-200" @click="detail = null" aria-label="Tutup">✕</button>
                     </div>

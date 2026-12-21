@@ -4,7 +4,7 @@ import ConfirmDialog from '@/Components/ConfirmDialog.vue';
 import Modal from '@/Components/Modal.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import { tanggal, JENIS_LATIHAN } from '@/utils/format';
+import { daftarLagu, tanggal, JENIS_LATIHAN } from '@/utils/format';
 
 const props = defineProps({
     jadwalList: Array,
@@ -134,7 +134,11 @@ const statusEvaluasi = (j) => {
                                         <p class="text-zinc-200">{{ tanggal(j.tanggal, true) }}</p>
                                         <p class="text-xs text-zinc-500">{{ j.jam_mulai }}–{{ j.jam_selesai }} · {{ j.lokasi }}</p>
                                     </td>
-                                    <td class="text-zinc-200">{{ j.materi_lagu }}</td>
+                                    <td>
+                                        <ul class="space-y-0.5">
+                                            <li v-for="lagu in daftarLagu(j.materi_lagu)" :key="lagu" class="text-zinc-200">♪ {{ lagu }}</li>
+                                        </ul>
+                                    </td>
                                     <td><span class="badge bg-zinc-800 text-zinc-300">{{ JENIS_LATIHAN[j.jenis_latihan] }}</span></td>
                                     <td>
                                         <Link
@@ -212,8 +216,8 @@ const statusEvaluasi = (j) => {
                         <p v-if="form.errors.lokasi" class="error">{{ form.errors.lokasi }}</p>
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="label">Materi lagu</label>
-                        <input v-model="form.materi_lagu" type="text" class="field" placeholder="Contoh: O Magnum Mysterium" required />
+                        <label class="label">Materi lagu <span class="text-zinc-600">(pisahkan dengan ; bila lebih dari satu)</span></label>
+                        <input v-model="form.materi_lagu" type="text" class="field" placeholder="Contoh: O Magnum Mysterium - Javier Busto; Piso Surit - Bagus Syafrieza Paradhika" required />
                         <p v-if="form.errors.materi_lagu" class="error">{{ form.errors.materi_lagu }}</p>
                     </div>
                 </div>

@@ -3,7 +3,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import TrendChart from '@/Components/TrendChart.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
-import { angka, ikonTren, kelasTren, tanggal, JENIS_LATIHAN } from '@/utils/format';
+import { angka, daftarLagu, ikonTren, kelasTren, tanggal, JENIS_LATIHAN } from '@/utils/format';
 
 const props = defineProps({
     userRole: String,
@@ -203,7 +203,9 @@ const preset = (jumlah) => {
                                 </div>
                                 <p class="mt-1 text-sm text-zinc-300">{{ tanggal(j.tanggal, true) }} · {{ j.jam }}</p>
                                 <p class="text-xs text-zinc-500">{{ j.lokasi }}</p>
-                                <p class="mt-2 text-xs text-violet-300">♪ {{ j.materi_lagu }}</p>
+                                <ul class="mt-2 space-y-0.5">
+                                    <li v-for="lagu in daftarLagu(j.materi_lagu)" :key="lagu" class="text-xs text-violet-300">♪ {{ lagu }}</li>
+                                </ul>
                             </div>
                         </div>
                     </div>

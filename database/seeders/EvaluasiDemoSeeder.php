@@ -38,10 +38,14 @@ class EvaluasiDemoSeeder extends Seeder
         $bulanLatihan = 6; // 6 bulan
         $hariLatihan = [Carbon::MONDAY, Carbon::WEDNESDAY, Carbon::FRIDAY]; // 3x seminggu
         $materiList = [
-            'O Magnum Mysterium',
-            'Bogoroditse Devo',
-            'Ubi Caritas',
-            'Lagu Daerah Nusantara',
+            'O Magnum Mysterium - Javier Busto',
+            'Tröstet, Tröstet Mein Volk - Heinrich Schütz',
+            'Piso Surit - Bagus Syafrieza Paradhika',
+            'Canctate Domino - Jan Pieterszoon Sweelinck',
+            'Death On The Hills - Edward Elgar',
+            'Sanctus - Stefanus Vincent',
+            'Angele Dei - Susan Labarr',
+            'Ahtoi Porosh - Budi Susanto Yohanes',
         ];
 
         $tanggalMulai = Carbon::parse($periode->tanggal_mulai);
@@ -65,7 +69,10 @@ class EvaluasiDemoSeeder extends Seeder
                     default => 'rutin',
                 };
 
-                $materi = $materiList[intdiv($pertemuanKe - 1, 18) % count($materiList)];
+                // Setiap sesi melatih 2 lagu berbeda yang dipilih acak
+                $indeks = array_rand($materiList, 2);
+                shuffle($indeks);
+                $materi = $materiList[$indeks[0]] . '; ' . $materiList[$indeks[1]];
 
                 $jadwal = JadwalLatihan::updateOrCreate(
                     [
